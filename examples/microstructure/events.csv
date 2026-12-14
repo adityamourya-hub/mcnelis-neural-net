@@ -1,0 +1,7 @@
+sequence,operation,order_id,side,price_ticks,quantity
+0,add,bid1,B,430000,10
+1,add,ask1,S,430010,5
+2,add,ask2,S,430010,3
+3,execute,,B,430010,6
+4,replace,bid1,,429990,7
+5,cancel,ask2,,,
