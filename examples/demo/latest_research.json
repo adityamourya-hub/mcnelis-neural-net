@@ -1,0 +1,145 @@
+{
+  "status": "SYNTHETIC_DEMO",
+  "research_bias": "withheld",
+  "instrument": "XAU_USD",
+  "timeframe": "M15",
+  "data_asof_utc": "2024-02-01T18:00:00+00:00",
+  "forecast_window_start_utc": "2024-02-01T18:00:00+00:00",
+  "forecast_window_end_utc": "2024-02-01T18:15:00+00:00",
+  "generated_at_utc": "2026-12-13T20:51:39.943053+00:00",
+  "forecast_horizon_minutes": 15,
+  "timing": "Features through the latest completed bar; hypothetical next-open to following-open return.",
+  "synthetic": true,
+  "reasons": [
+    "SYNTHETIC_DATA_NO_MARKET_INFERENCE",
+    "STALE_DATA_FOR_CURRENT_RESEARCH",
+    "ONE_OR_MORE_ENSEMBLE_FITS_DID_NOT_CONVERGE",
+    "ESTIMATED_MOVE_DOES_NOT_EXCEED_MODELED_COST_BUFFER",
+    "DIRECTION_MODELS_DO_NOT_AGREE_AT_CONFIGURED_THRESHOLD",
+    "EVENT_CALENDAR_COVERAGE_UNVERIFIED",
+    "ENSEMBLE_ADVANTAGE_NOT_ESTABLISHED_BY_BLOCK_BOOTSTRAP"
+  ],
+  "calibration": "Direction-probability calibration is not established.",
+  "order_execution": false,
+  "data_age_minutes": 1506411.66571755,
+  "predicted_return_bps": -0.2034657066858593,
+  "p_up_uncalibrated": 0.5833773751038102,
+  "expected_abs_return_bps": 3.566920154465615,
+  "ensemble_disagreement_bps": 0.7620680902038603,
+  "ensemble_members": [
+    "mlp",
+    "jump",
+    "regime",
+    "pca_ridge",
+    "autoencoder_ridge"
+  ],
+  "model_predictions_bps": {
+    "zero": 0.0,
+    "ridge": 0.2624842597634165,
+    "mlp": -0.45500482037578427,
+    "jump": 1.0200773430260741,
+    "regime": -1.346224331805165,
+    "pca_ridge": -0.1376183361717306,
+    "autoencoder_ridge": -0.01777396351006305
+  },
+  "estimated_round_trip_cost_bps": 2.87509307009118,
+  "calendar_coverage_note": "No calendar coverage declaration supplied.",
+  "feature_max_zscore": 1.4185404419758523,
+  "training_rows": 1000,
+  "training_start": "2024-01-18T06:00:00+00:00",
+  "training_end": "2024-02-01T16:45:00+00:00",
+  "latest_fit_purged_observable_rows": 2,
+  "latest_training_label_exit": "2024-02-01T17:15:00+00:00",
+  "sensitivity": [
+    {
+      "feature": "ret_1",
+      "derivative": 2094.3656898201375,
+      "perturbation": 7.097273669073445e-07
+    },
+    {
+      "feature": "trend_96",
+      "derivative": -505.27548364461694,
+      "perturbation": 2.7137297883760716e-06
+    },
+    {
+      "feature": "body_fraction",
+      "derivative": -1062.2607785927546,
+      "perturbation": 7.062551989699781e-07
+    },
+    {
+      "feature": "ret_96",
+      "derivative": 109.03645981553578,
+      "perturbation": 5.4647244249438345e-06
+    },
+    {
+      "feature": "weekday_sin",
+      "derivative": 0.9198232415404325,
+      "perturbation": 0.0005024136920821614
+    },
+    {
+      "feature": "ret_16",
+      "derivative": 127.69067622257884,
+      "perturbation": 2.7281072710621197e-06
+    },
+    {
+      "feature": "ret_4",
+      "derivative": -211.27882584320955,
+      "perturbation": 1.486381679021741e-06
+    },
+    {
+      "feature": "volume_change",
+      "derivative": 0.6729161822223008,
+      "perturbation": 0.00033825942884747
+    }
+  ],
+  "sensitivity_model": "ridge baseline",
+  "convergence": {
+    "zero": {
+      "converged": true,
+      "warnings": []
+    },
+    "ridge": {
+      "converged": true,
+      "warnings": []
+    },
+    "mlp": {
+      "converged": false,
+      "warnings": [
+        "ConvergenceWarning: lbfgs failed to converge after 80 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=80).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html"
+      ]
+    },
+    "jump": {
+      "converged": false,
+      "warnings": [
+        "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+      ]
+    },
+    "regime": {
+      "converged": false,
+      "warnings": [
+        "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+      ]
+    },
+    "pca_ridge": {
+      "converged": true,
+      "warnings": []
+    },
+    "autoencoder_ridge": {
+      "converged": false,
+      "warnings": [
+        "ConvergenceWarning: lbfgs failed to converge after 80 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=80).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html"
+      ]
+    }
+  },
+  "evidence": {
+    "independent_forward_trial": false,
+    "out_of_sample_rows": 1194,
+    "ensemble_rmse_bps": 7.102258683952987,
+    "ridge_rmse_bps": 7.128157453281606,
+    "ensemble_lower_rmse": true,
+    "paired_loss_difference_ci_95": [
+      -1.9152430476918445,
+      1.552817277905407
+    ]
+  }
+}

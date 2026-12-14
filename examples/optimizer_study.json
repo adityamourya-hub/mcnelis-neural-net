@@ -1,0 +1,110 @@
+{
+  "experiment": "bounded_two_neuron_differential_evolution_then_lbfgsb",
+  "objective_name": "training_standardized_mse_half_plus_l2",
+  "objective": 0.4930559957824735,
+  "de_objective": 0.5714096416780875,
+  "local_objective": 0.4930559957824735,
+  "used_local_refinement": true,
+  "de_converged": false,
+  "de_message": "Maximum number of iterations has been exceeded.",
+  "local_converged": false,
+  "local_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+  "training_rmse_bps": 5.930507989996177,
+  "zero_baseline_training_rmse_bps": 6.005013976710191,
+  "elapsed_seconds": 0.12041711100027896,
+  "settings": {
+    "seed": 17,
+    "generations_max": 2,
+    "population_multiplier": 4,
+    "population_members": 52,
+    "hidden_neurons": 2,
+    "coefficient_count": 13,
+    "coefficient_bounds": [
+      -3.0,
+      3.0
+    ],
+    "l2": 0.001,
+    "supplied_training_rows": 1354,
+    "used_training_rows": 600,
+    "row_selection": "last supplied training rows",
+    "feature_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "max_features": 4,
+    "de_function_evaluations": 156,
+    "local_function_evaluations": 28,
+    "local_iterations_max": 20
+  },
+  "fitted_state": {
+    "feature_mean": [
+      2.9573594527714426e-05,
+      0.00011305493938627934,
+      0.00044616854295929855,
+      0.0021956682047838314
+    ],
+    "feature_scale": [
+      0.000599469962487184,
+      0.001266903383049161,
+      0.0022795569876034602,
+      0.005244431264120705
+    ],
+    "target_mean_bps": 0.2475331468661431,
+    "target_scale_bps": 5.9999100161325165,
+    "hidden_weights": [
+      [
+        -2.0428430370439785,
+        -0.4716357186566787
+      ],
+      [
+        1.9539746311296928,
+        -0.7243451123319653
+      ],
+      [
+        -0.02199323888702133,
+        -0.05163468446482178
+      ],
+      [
+        -0.37945386969290557,
+        -0.10491471143734234
+      ]
+    ],
+    "hidden_bias": [
+      1.4476386008733322,
+      -1.9706307193581027
+    ],
+    "output_weights": [
+      -0.37083830854525196,
+      -0.28025661638878496
+    ],
+    "output_bias": -0.0437774449874271
+  },
+  "limitations": [
+    "Training-slice experiment only; no held-out performance is established.",
+    "Budget-limited differential evolution does not guarantee a global optimum.",
+    "Only the first four supplied features and latest 600 training rows are used.",
+    "This model does not execute trades and is not used to choose the walk-forward ensemble."
+  ],
+  "garch": {
+    "available": true,
+    "model": "Gaussian GARCH(1,1), sample mean removed",
+    "training_observations": 1354,
+    "mean_bps": 0.12031476077462938,
+    "omega_bps_squared": 1.5701539646222389,
+    "alpha": 0.15735968499982808,
+    "beta": 0.797815379041296,
+    "persistence": 0.9551750640411241,
+    "sigma_next_bps": 3.848785153598799,
+    "expected_abs_next_bps": 3.0723865890306903,
+    "converged": true,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "iterations": 12,
+    "standardized_average_nll": 1.27606705456229,
+    "assumption": "Conditional Gaussian innovations; next supplied sampling interval, not annualized.",
+    "limitations": "No tail calibration, no prediction guarantee, and no future/test outcomes may be used in fitting."
+  },
+  "synthetic": true,
+  "training_only_study": true
+}
