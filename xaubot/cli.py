@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
+from . import __version__
 from .config import Config, demo_config, load_config
 from .data import (event_blackout_mask, fetch_oanda_bars, load_bars, load_events,
                    load_macro, validate_bars)
@@ -364,6 +365,7 @@ def _add_context(parser):
 
 def parser():
     p = argparse.ArgumentParser(description="XAU/USD M15 model research and historical simulation. No orders.")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
     demo = sub.add_parser("demo", help="Generate clearly synthetic data and run the complete workflow")
     demo.add_argument("--bars", type=int, default=1800)

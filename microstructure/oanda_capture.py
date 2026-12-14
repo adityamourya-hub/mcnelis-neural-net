@@ -273,6 +273,15 @@ def main(argv=None):
     p.add_argument("--max-reconnects", type=int, default=3)
     p.add_argument("--fixture", type=Path, help="offline JSONL PRICE/HEARTBEAT input; synthetic only")
     args = p.parse_args(argv)
+    paths = [args.out, args.events]
+    if args.fixture is not None:
+        paths.append(args.fixture)
+    for index, path in enumerate(paths):
+        for other in paths[:index]:
+            if path.resolve() == other.resolve() or (
+                path.exists() and other.exists() and path.samefile(other)
+            ):
+                p.error("fixture input, quote output, and event output must be separate files")
     source = SOURCE_FIXTURE if args.fixture else SOURCE_LIVE
     with Recorder(args.out, args.events, source) as recorder:
         if args.fixture:

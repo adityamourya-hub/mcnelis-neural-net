@@ -1,0 +1,10 @@
+include .dockerignore .env.example README_ZH.md README_JA.md CHANGELOG.md CONTRIBUTING.md SECURITY.md requirements.txt uv.lock
+include Dockerfile compose.yaml run_demo.command
+graft config
+graft docs
+graft examples
+graft runtime
+graft scripts
+graft hft_cpp
+graft tests
+global-exclude __pycache__ *.py[cod]

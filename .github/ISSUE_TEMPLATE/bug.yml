@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible problem with research, quote tools, or packaging.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Command and steps to reproduce
+      description: Use synthetic inputs or a redacted sample. Keep broker credentials and account details private.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Project version, Python version, and OS
+    validations:
+      required: true

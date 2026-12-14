@@ -1,18 +1,30 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77,<83"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "xauusd-m15-research-bot"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Causal XAU/USD M15 modeling, walk-forward evaluation and historical research simulation"
 readme = "README.md"
-requires-python = ">=3.11"
-license = {text = "MIT"}
+requires-python = ">=3.11,<3.15"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<3", "scipy>=1.12,<2", "scikit-learn>=1.4,<2", "threadpoolctl>=3.2,<4"]
+
+[project.urls]
+Repository = "https://github.com/adityamourya-hub/mcnelis-neural-net"
+Issues = "https://github.com/adityamourya-hub/mcnelis-neural-net/issues"
+Changelog = "https://github.com/adityamourya-hub/mcnelis-neural-net/blob/main/CHANGELOG.md"
 
 [project.scripts]
 xaubot = "xaubot.cli:main"
+xau-replay = "microstructure.replay:main"
+xau-capture-quotes = "microstructure.oanda_capture:main"
+xau-quote-costs = "microstructure.quote_costs:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "xaubot.__version__"}
 
 [tool.setuptools.packages.find]
-include = ["xaubot*"]
+include = ["xaubot*", "microstructure*"]
