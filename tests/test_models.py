@@ -165,7 +165,9 @@ class OptionalDiagnosticsTests(unittest.TestCase):
         self.assertGreater(report["sigma_next_bps"], 0)
         self.assertGreater(report["expected_abs_next_bps"], 0)
         self.assertLess(report["persistence"], .995)
-        self.assertAlmostEqual(scaled["sigma_next_bps"], 5*report["sigma_next_bps"], places=4)
+        # Scale-equivariant up to the optimizer's stopping rule, so compare relatively.
+        self.assertAlmostEqual(scaled["sigma_next_bps"], 5*report["sigma_next_bps"],
+                               delta=1e-4*5*report["sigma_next_bps"])
         json.dumps(report, allow_nan=False)
         self.assertFalse(garch_forecast(np.arange(10.))["available"])
         self.assertFalse(garch_forecast(np.ones(40))["available"])

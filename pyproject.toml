@@ -15,7 +15,7 @@ dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<3", "scipy>=1.12,<2", "scikit-le
 [project.urls]
 Repository = "https://github.com/adityamourya-hub/mcnelis-neural-net"
 Issues = "https://github.com/adityamourya-hub/mcnelis-neural-net/issues"
-Changelog = "https://github.com/adityamourya-hub/mcnelis-neural-net/blob/main/CHANGELOG.md"
+Releases = "https://github.com/adityamourya-hub/mcnelis-neural-net/releases"
 
 [project.scripts]
 xaubot = "xaubot.cli:main"

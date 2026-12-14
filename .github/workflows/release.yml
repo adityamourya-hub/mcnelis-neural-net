@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag matching the version in xaubot, for example v1.0.0"
+        description: "Release tag matching the version in xaubot, for example v1.1.0"
         type: string
         required: true
 
@@ -84,7 +84,7 @@ jobs:
               ;;
             *)
               gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" \
-                --title "McNelis Neural Net $RELEASE_TAG" --notes-file CHANGELOG.md --draft
+                --title "McNelis Neural Net $RELEASE_TAG" --generate-notes --draft
               ;;
           esac
           gh release upload "$RELEASE_TAG" dist/*.whl dist/*.tar.gz dist/SHA256SUMS.txt --clobber
