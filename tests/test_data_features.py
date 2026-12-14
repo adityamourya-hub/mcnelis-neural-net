@@ -124,7 +124,7 @@ class DataFeaturesTests(unittest.TestCase):
     def test_gap_and_weekend_crossing_labels_are_invalid(self):
         bars = generate_synthetic(n=600, seed=11)
         self.assertFalse((bars.index.dayofweek >= 5).any())
-        gaps = np.flatnonzero(np.diff(bars.index.asi8) != pd.Timedelta(minutes=15).value)
+        gaps = np.flatnonzero(np.diff(bars.index.as_unit("ns").asi8) != pd.Timedelta(minutes=15).value)
         self.assertTrue(len(gaps) > 0)
         targets = build_targets(bars)
         for gap_at in gaps:

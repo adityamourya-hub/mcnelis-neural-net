@@ -11,6 +11,14 @@ I built this to answer one question properly: *does gold's own price history car
 
 I ran the full pipeline on **230,400 real XAU/USD candles (May 2012 – March 2022)**. Here are the results, including the parts that didn't work.
 
+**At a glance**
+
+- 222,203 out-of-sample forecasts from 232 purged walk-forward folds on ten years of real XAU/USD
+- Neural nets scored against a forecast of zero, with Diebold–Mariano/HAC tests and a block bootstrap, and reported plainly where they lose
+- A volatility forecast that cuts the swing in two-week portfolio risk by 64% when used to size positions
+- A C++17 price-time matching engine at 30–40 ns median per book operation
+- 85 tests, CI on Python 3.11–3.14, checksummed sources, and a real-data run you can reproduce byte for byte
+
 ---
 
 ## Abstract
@@ -26,6 +34,22 @@ I ran the full pipeline on **230,400 real XAU/USD candles (May 2012 – March 20
 | Volatility | The absolute-return model ranks next-bar move size with Spearman **ρ = 0.36**, against 0.21 for a trailing average |
 
 **Conclusion.** At this horizon the first moment of gold returns is close to unforecastable net of costs, and the second moment is clearly forecastable. That is the split McNelis anticipates on p. 10, where he steers readers toward volatility rather than return forecasting, and it matches the volatility-clustering evidence in Engle's Nobel lecture. The useful output of this repo is the measurement machinery and the risk forecast, not a directional strategy.
+
+---
+
+## How this helps a trading desk
+
+This is not a strategy to copy. It's a set of measured answers and working tools that a gold or FX desk can use straight away.
+
+| Use | What the data shows | What to do with it |
+|---|---|---|
+| **Size positions by forecast volatility** | A fixed-size 15-minute position carries **4.8× more risk** in the top forecast decile than in the bottom (σ 19.0 vs 4.0 bps). Scaling exposure by 1/forecast cuts that to **1.2×**, and the variation in two-week realized volatility falls by **64%** (CV 0.36 → 0.13) | Use the absolute-return forecast as an ex-ante risk budget. Risk per trade stays roughly constant without waiting for realized volatility to catch up |
+| **Trade in the right hour** | A 3 bps round trip costs **29%** of a typical 13:00 UTC move but **91%** of a typical 21:00 UTC move | Concentrate execution and short-horizon signals in the US session. Raise thresholds, or stand aside, late in the day |
+| **Kill weak signals before they cost money** | A direction signal can hit 52.5%, hold up for 11 straight years, pass a significance test, and still earn only **1/30 of its cost** | Put every new idea through the same purged walk-forward and cost stress. The report asks whether it beats *zero after costs*, not whether it beats ridge |
+| **Know your break-even** | At 3 bps per round trip and a 5.87 bps average move, a sign rule needs about a **76% hit rate** to break even | Price any signal in hit rate × move size × cost before building infrastructure around it |
+| **Measure your real costs** | The 2 bps spread used here is an assumption, and your broker's will differ by hour | Record your own stream with `xau-capture-quotes` and get p50/p95/p99 spreads by UTC hour. Feed them back into the config |
+| **Keep look-ahead out of macro inputs** | The Fed's H.10 dollar data is daily but published weekly. Revised FRED values leak the future into backtests | Join ALFRED vintages on `available_at`. The loader refuses any value before its release time |
+| **Test execution logic offline** | Book operations run at 30–40 ns median in-process, with invariants checked after every event | Replay order events, or Databento GC market-by-order data, through the C++ engine before any code goes near a venue |
 
 ---
 
@@ -224,24 +248,24 @@ Context for why intraday gold is both attractive and hard to beat:
 
 | Metric | Figure | Source |
 |---|---|---|
-| Global gold trading volume, 2025 average | **US$361bn/day**, a record, +56% on 2024 | World Gold Council [[1]](https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/01) |
-| OTC (mostly London), 2025 | US$180bn/day, with LBMA at US$161bn/day | World Gold Council [[1]](https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/01) |
-| December 2025 average | US$410bn/day | World Gold Council [[1]](https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/01) |
-| COMEX / Shanghai Futures Exchange, 2025 | US$114bn/day / US$51bn/day | WGC market primer, via interest.co.nz [[2]](https://www.interest.co.nz/investing/137939/primer-outlines-gold-market%E2%80%99s-size-structure-and-essential-characteristics) |
+| Global gold trading volume, 2025 average | **US\$361bn/day**, a record, +56% on 2024 | World Gold Council [[1]](https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/01) |
+| OTC (mostly London), 2025 | US\$180bn/day, with LBMA at US\$161bn/day | World Gold Council [[1]](https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/01) |
+| December 2025 average | US\$410bn/day | World Gold Council [[1]](https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/01) |
+| COMEX / Shanghai Futures Exchange, 2025 | US\$114bn/day / US\$51bn/day | WGC market primer, via interest.co.nz [[2]](https://www.interest.co.nz/investing/137939/primer-outlines-gold-market%E2%80%99s-size-structure-and-essential-characteristics) |
 | COMEX GC equivalent volume | ≈ 27 million oz/day | CME Group [[3]](https://cmegroup.com/markets/metals/precious/gold.timeAndSales.html) |
 | London net clearing, October 2026 | 17.2 million oz/day | LBMA data, via GoldSilver [[4]](https://goldsilver.com/industry-news/goldsilver-news/london-silver-clearing-volume-2026/) |
-| London vault holdings, end of March 2026 | 9,339 t, worth US$1.384tn | LBMA Q1 2026 market report [[5]](https://www.lbma.org.uk/articles/lbma-precious-metals-market-report-q1-2026) |
+| London vault holdings, end of March 2026 | 9,339 t, worth US\$1.384tn | LBMA Q1 2026 market report [[5]](https://www.lbma.org.uk/articles/lbma-precious-metals-market-report-q1-2026) |
 | Q1 2026 low-to-high range | 29.04%, against 16.09% in Q4 2025 | LBMA Q1 2026 market report [[5]](https://www.lbma.org.uk/articles/lbma-precious-metals-market-report-q1-2026) |
 
 Contract arithmetic for the futures side (CME [[6]](https://www.cmegroup.com/education/lessons/product-gold.html), [[7]](https://cmegroup.com/markets/metals/files/1-oz-futures-comparison.pdf)):
 
 | Contract | Size | Tick | Tick value |
 |---|---|---|---|
-| GC | 100 oz | $0.10 | $10.00 |
-| MGC | 10 oz | $0.10 | $1.00 |
-| 1OZ | 1 oz | $0.25 | $0.25 |
+| GC | 100 oz | \$0.10 | \$10.00 |
+| MGC | 10 oz | \$0.10 | \$1.00 |
+| 1OZ | 1 oz | \$0.25 | \$0.25 |
 
-At $4,000/oz a GC tick is 0.25 bps. Exchange gold trades in increments that are a fraction of a basis point, while the broker spread modeled above is 2 bps. That gap is the whole economic case for moving research from retail OTC quotes to exchange data.
+At \$4,000/oz a GC tick is 0.25 bps. Exchange gold trades in increments that are a fraction of a basis point, while the broker spread modeled above is 2 bps. That gap is the whole economic case for moving research from retail OTC quotes to exchange data.
 
 ## 7. Market data APIs: what to use and why
 
@@ -251,8 +275,8 @@ The model is only as good as the timestamps and quotes it's fed. These are the f
 |---|---|---|---|---|
 | **OANDA v20** (built in) | `XAU_USD` bid/ask/mid candles, history back to 2005; account price stream | Free with a v20 practice or live account | REST 120 req/s per IP, at most 2 new connections/s; price stream conflated to ≤ 4 updates/s per instrument | Bid/ask candles replace the modeled 2 bps spread with your actual dealing spread. `xaubot fetch-oanda` and `xau-capture-quotes` already speak it. [[8]](https://developer.oanda.com/rest-live-v20/development-guide/) [[9]](https://developer.oanda.com/rest-live-v20/pricing-ep/) |
 | **Dukascopy** (SWFX) | Tick-level bid/ask for XAU/USD and ~1,600 instruments | Free, no API key | Day-file downloads; per-hour tick files only after the hour closes | The cheapest way to measure real spreads and test whether the 52.5% direction edge is quote bounce. [[10]](https://www.dukascopy.com/swiss/english/marketwatch/historical/) |
-| **Databento** (CME Globex MDP 3.0) | COMEX GC / MGC / 1OZ futures and options. Full-depth market-by-order since June 2010, nanosecond timestamps | Historical from $0.50/GB. CME Standard plan $199/month since 22 June 2026, which includes live data; higher tiers $1,750 and $4,500 | Received over UDP multicast in Databento's DC3 data center; daily MBO snapshots preserve FIFO priority | Real order-by-order events for the C++ engine, exchange volume instead of tick counts, and sub-bps tick size. [[11]](https://databento.com/docs/datasets/glbx-mdp3) [[12]](https://databento.com/blog/updates-to-subscription-pricing) [[13]](https://databento.com/datasets/GLBX.MDP3/futures/GC) |
-| **Massive** (formerly Polygon.io) | Gold as `C:XAUUSD` and silver as `C:XAGUSD` through the forex endpoints | Currencies Business $999/month: unlimited calls, 10+ years, real time. Basic covers 2 years of bars and no quotes | REST, WebSocket and flat files. The vendor documents gaps in its gold history | One API for FX and gold if you're already on Massive for equities. Check the gap list before backtesting. [[14]](https://massive.com/business-currencies) [[15]](https://massive.com/knowledge-base/article/how-far-back-does-massives-forex-and-gold-history-go-and-are-there-gaps) |
+| **Databento** (CME Globex MDP 3.0) | COMEX GC / MGC / 1OZ futures and options. Full-depth market-by-order since June 2010, nanosecond timestamps | Historical from \$0.50/GB. CME Standard plan \$199/month since 22 June 2026, which includes live data; higher tiers \$1,750 and \$4,500 | Received over UDP multicast in Databento's DC3 data center; daily MBO snapshots preserve FIFO priority | Real order-by-order events for the C++ engine, exchange volume instead of tick counts, and sub-bps tick size. [[11]](https://databento.com/docs/datasets/glbx-mdp3) [[12]](https://databento.com/blog/updates-to-subscription-pricing) [[13]](https://databento.com/datasets/GLBX.MDP3/futures/GC) |
+| **Massive** (formerly Polygon.io) | Gold as `C:XAUUSD` and silver as `C:XAGUSD` through the forex endpoints | Currencies Business \$999/month: unlimited calls, 10+ years, real time. Basic covers 2 years of bars and no quotes | REST, WebSocket and flat files. The vendor documents gaps in its gold history | One API for FX and gold if you're already on Massive for equities. Check the gap list before backtesting. [[14]](https://massive.com/business-currencies) [[15]](https://massive.com/knowledge-base/article/how-far-back-does-massives-forex-and-gold-history-go-and-are-there-gaps) |
 | **FRED / ALFRED** | Real yields (`DFII10`), broad dollar (`DTWEXBGS`), plus historical vintages | Free API key | 120 requests/min per key | Point-in-time macro inputs. ALFRED's `realtime_start` / `realtime_end` give the `available_at` column `--macro` needs, so revisions can't leak into the past. [[16]](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html) [[17]](https://fred.stlouisfed.org/docs/api/fred/errors.html) |
 | **LBMA Trade Data** (Nasdaq) | Daily aggregated OTC volume for London and Zurich gold, silver, platinum and palladium | Free sample on request; also on Bloomberg Terminal and B-PIPE and LSEG Eikon | Daily snapshot | Context for flows in the OTC market where most gold changes hands, rather than an intraday signal. [[18]](https://www.nasdaq.com/products/data/lbma-trade-data) |
 
@@ -445,6 +469,8 @@ Repository layout borrows from [ai_quant_trade](https://github.com/charliedream1
 
 ---
 
-**Author:** Aditya Mourya ([@adityamourya-hub](https://github.com/adityamourya-hub)) · [MIT License](LICENSE)
+**Author:** Aditya Mourya ([@adityamourya-hub](https://github.com/adityamourya-hub)) · [MIT License](LICENSE) · [Cite this work](CITATION.cff)
+
+I'm open to conversations about quantitative research, trading systems and market-data infrastructure. Open an issue or reach me through GitHub.
 
 *Research software, not investment advice. Nothing here places orders, and nothing here should be read as evidence of a profitable gold strategy.*
