@@ -181,5 +181,35 @@
     "21": 3.3,
     "22": 3.65,
     "23": 3.95
+  },
+  "volatility_targeting": {
+    "per_decile_std_bps_fixed": [
+      3.99,
+      4.75,
+      5.71,
+      6.31,
+      7.01,
+      8.09,
+      8.77,
+      9.95,
+      12.28,
+      18.98
+    ],
+    "per_decile_std_scaled": [
+      7.99,
+      8.07,
+      8.64,
+      8.68,
+      8.81,
+      9.27,
+      9.14,
+      9.27,
+      9.82,
+      9.48
+    ],
+    "top_over_bottom_decile_std_fixed": 4.76,
+    "top_over_bottom_decile_std_scaled": 1.19,
+    "cv_of_rolling_960_bar_vol_fixed": 0.356,
+    "cv_of_rolling_960_bar_vol_scaled": 0.128
   }
 }

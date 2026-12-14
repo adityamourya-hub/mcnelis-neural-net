@@ -150,6 +150,19 @@ for mode, t in THEMES.items():
     ax.set_xlim(-0.6, 23.6)
     save(fig, "intraday_abs_return", mode)
 
+# Ex-ante risk budgeting: scale exposure by 1/forecast |r| (out-of-sample forecasts only).
+ret = pred.actual_bps
+scaled = ret / f * f.mean()
+roll_fixed, roll_scaled = ret.rolling(960).std(), scaled.rolling(960).std()
+vol_targeting = {
+    "per_decile_std_bps_fixed": ret.groupby(dec).std().round(2).tolist(),
+    "per_decile_std_scaled": scaled.groupby(dec).std().round(2).tolist(),
+    "top_over_bottom_decile_std_fixed": round(float(ret.groupby(dec).std().iloc[-1] / ret.groupby(dec).std().iloc[0]), 2),
+    "top_over_bottom_decile_std_scaled": round(float(scaled.groupby(dec).std().iloc[-1] / scaled.groupby(dec).std().iloc[0]), 2),
+    "cv_of_rolling_960_bar_vol_fixed": round(float(roll_fixed.std() / roll_fixed.mean()), 3),
+    "cv_of_rolling_960_bar_vol_scaled": round(float(roll_scaled.std() / roll_scaled.mean()), 3),
+}
+
 summary = {
     "data": {"source": "github.com/ejtraderLabs/historical-data XAUUSD/XAUUSDm15.csv (Apache-2.0)",
              "bars": len(bars), "first_bar_utc": str(bars.timestamp.iloc[0]), "last_bar_utc": str(bars.timestamp.iloc[-1]),
@@ -170,6 +183,7 @@ summary = {
                     "lag1_autocorr": round(float(r.autocorr(1)), 4), "lag1_autocorr_abs": round(float(r.abs().autocorr(1)), 4),
                     "lag96_autocorr_abs": round(float(r.abs().autocorr(96)), 4)},
     "mean_abs_return_by_utc_hour_bps": hourly.round(2).to_dict(),
+    "volatility_targeting": vol_targeting,
 }
 (out / "real_run_summary.json").write_text(json.dumps(summary, indent=2, default=str))
 print(json.dumps(summary["classifier_by_confidence"], indent=1)); print(summary["abs_return_rank_corr"])

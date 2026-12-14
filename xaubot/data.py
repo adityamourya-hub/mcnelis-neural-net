@@ -162,7 +162,8 @@ def validate_bars(frame: pd.DataFrame, bar_minutes: int = 15, symbol: str = SYMB
             raise ValueError("volume cannot be negative.")
 
     expected_ns = pd.Timedelta(minutes=bar_minutes).value
-    differences = np.diff(out.index.asi8)
+    # pandas 3 keeps the parsed resolution (often seconds), so pin to ns before diffing.
+    differences = np.diff(out.index.as_unit("ns").asi8)
     if (differences < expected_ns).any():
         raise ValueError("Bar spacing is shorter than the configured bar interval.")
     if (differences % expected_ns != 0).any():
