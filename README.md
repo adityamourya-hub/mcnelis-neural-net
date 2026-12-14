@@ -29,6 +29,28 @@ Historical observations can help estimate changing risk even when the next retur
 - Source hashes, synthetic-data labeling, data-age gates, and user-run monitoring that withdraws stale research bias.
 - Meaningful standard-library unit tests and a completely offline synthetic example.
 
+## Live quote and C++ microstructure engineering extension
+
+The **experimental microstructure subsystem** complements the M15 neural research bot with actual timestamped broker bid/ask capture, observed spread distributions, and an independent C++17 matching simulator. It does not represent a live gold order book or an executable strategy.
+
+- [Complete streaming and C++ engineering guide](docs/LIVE_QUOTES_AND_CPP_ENGINE.md)
+- [Python OANDA price recorder](microstructure/oanda_capture.py) (read-only account stream, requires your own credentials).
+- [Empirical quote-cost analyzer](microstructure/quote_costs.py) (spread p50/p95/p99; quote gaps; M15 quote-only cost comparison).
+- [C++17 matching engine and benchmark](hft_cpp/) (integer tick FIFO, IOC execution, p99 latency measurement).
+- [Offline Python tests](tests/test_quote_capture_costs.py) and synthetic [stream fixture](examples/microstructure/oanda_fixture.jsonl).
+
+```bash
+# Offline, no authentication:
+python -m microstructure.oanda_capture --fixture examples/microstructure/oanda_fixture.jsonl --out outputs/fixture_quotes.csv --events outputs/fixture_events.jsonl
+python -m microstructure.quote_costs outputs/fixture_quotes.csv
+cmake -S hft_cpp -B build/goldbook -DCMAKE_BUILD_TYPE=Release
+cmake --build build/goldbook --parallel 2
+ctest --test-dir build/goldbook --output-on-failure
+./build/goldbook/goldbook_bench 100000
+```
+
+**Limits:** No authenticated market capture was performed in preparation. Synthetic fixtures are not real gold market evidence; the C++ matching engine uses hypothetical orders and is not an exchange-connected trading system. Consult the detailed guide before collecting actual account data.
+
 ## Quick start on Mac or Linux
 
 Use Python 3.11 or newer. From the unpacked project folder:
