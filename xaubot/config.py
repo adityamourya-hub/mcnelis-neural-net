@@ -1,4 +1,4 @@
-"""Explicit research settings. Costs are assumptions, not broker quotations."""
+"""Research settings. The cost numbers are my assumptions, not broker quotes."""
 
 from dataclasses import asdict, dataclass, fields
 import json

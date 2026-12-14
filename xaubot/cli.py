@@ -350,7 +350,7 @@ def _refresh_monitor_snapshot(output, cfg, bars, extra_reason=None):
 def _fetch(args):
     token = os.environ.get("OANDA_API_TOKEN", "")
     if not token:
-        raise ValueError("Set OANDA_API_TOKEN in your local environment. Do not paste credentials into chat or commit them.")
+        raise ValueError("Set OANDA_API_TOKEN in your local environment. Never commit it or paste it into an issue.")
     return fetch_oanda_bars(token, count=args.count, environment=args.environment,
                            granularity="M15", symbol="XAU_USD", account_id=os.environ.get("OANDA_ACCOUNT_ID") or None)
 

@@ -176,7 +176,7 @@ def build_report(out_dir, bars, predictions, ledger, payload):
 <h3>Configuration</h3><pre>{escape(json.dumps(jsonable(payload.get('config',{})),indent=2))}</pre>
 <h3>Data-quality notes</h3><ul>{''.join('<li>'+escape(str(w))+'</li>' for w in payload.get('warnings',[]))}</ul>
 <details><summary>Fold boundaries and convergence metadata</summary><pre>{escape(json.dumps(jsonable(payload.get('walk_forward',{})),indent=2))}</pre></details>
-<p>Book basis: McNelis (2005), Neural Networks in Finance, chapters 2–5 and 9. The original book and third-party market data are not bundled. See docs/BOOK_MAPPING.md and docs/RESEARCH_DESIGN.md in the project.</p></section>
+<p>Book basis: McNelis (2005), Neural Networks in Finance, chapters 2–5 and 9. The original book and third-party market data are not bundled. The README and docs/XAUUSD_M15_Research_Guide.pdf map each model to the book.</p></section>
 <footer>For informational and research purposes only. This is not financial advice. Market data may be delayed or inaccurate; verify material information with primary sources. No order-execution capability is included.</footer>
 </main><script>
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{{document.querySelectorAll('nav button,.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');}}));

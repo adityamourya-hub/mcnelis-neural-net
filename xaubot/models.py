@@ -310,7 +310,7 @@ class FinancialRegressor(RegressorMixin, BaseEstimator):
 
 
 def make_regressor(name: str, seed: int = 17, max_iter: int = 120):
-    """Construct an unfitted estimator; no data or test results are inspected."""
+    """Build an unfitted estimator by name. Nothing here looks at data."""
     if name not in REGRESSOR_NAMES:
         raise ValueError(f"Unknown regressor {name!r}; valid names: {', '.join(REGRESSOR_NAMES)}.")
     return FinancialRegressor(kind=name, seed=seed, max_iter=max_iter)

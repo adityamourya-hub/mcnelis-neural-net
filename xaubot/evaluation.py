@@ -338,7 +338,7 @@ def _paired_comparison(
 
 
 def summarize_predictions(predictions: pd.DataFrame) -> dict[str, Any]:
-    """Produce JSON-compatible forecast diagnostics; no alpha claim is made."""
+    """Forecast diagnostics as plain JSON. Scores, not a claim of alpha."""
     if "actual_bps" not in predictions:
         raise ValueError("predictions must contain actual_bps")
     summary: dict[str, Any] = {

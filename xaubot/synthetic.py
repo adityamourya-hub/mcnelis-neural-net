@@ -1,4 +1,4 @@
-"""Explicitly fictional OHLC data for reproducible software experiments.
+"""Made-up but internally consistent OHLC bars for reproducible tests.
 
 The level and dynamics are arbitrary.  They are neither historical gold data
 nor a current quote, a forecast, or a model calibrated to a live instrument.

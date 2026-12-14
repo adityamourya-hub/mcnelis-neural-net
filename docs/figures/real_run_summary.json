@@ -1,0 +1,185 @@
+{
+  "data": {
+    "source": "github.com/ejtraderLabs/historical-data XAUUSD/XAUUSDm15.csv (Apache-2.0)",
+    "bars": 230400,
+    "first_bar_utc": "2012-05-15 05:00:00+00:00",
+    "last_bar_utc": "2022-03-04 21:45:00+00:00",
+    "server_clock": "Europe/Athens (EET/EEST), converted to UTC",
+    "quotes": "single price, no bid/ask; spread modeled at 2.0 bps"
+  },
+  "walk_forward": {
+    "folds": 232,
+    "train_window": 12000,
+    "test_block": 960,
+    "oos_forecasts": 222203
+  },
+  "rmse_bps": {
+    "zero": 9.5535,
+    "ridge": 9.5681,
+    "mlp": 9.7001,
+    "jump": 9.7285,
+    "regime": 9.7193,
+    "pca_ridge": 9.5568,
+    "autoencoder_ridge": 9.5554,
+    "ensemble": 9.5717
+  },
+  "mae_bps": {
+    "zero": 5.8772,
+    "ridge": 5.8855,
+    "mlp": 5.9915,
+    "jump": 5.9735,
+    "regime": 5.9586,
+    "pca_ridge": 5.8755,
+    "autoencoder_ridge": 5.8749,
+    "ensemble": 5.8829
+  },
+  "directional_accuracy": {
+    "ridge": 0.5078,
+    "mlp": 0.5054,
+    "jump": 0.5043,
+    "regime": 0.5047,
+    "pca_ridge": 0.5102,
+    "autoencoder_ridge": 0.5103,
+    "ensemble": 0.5084
+  },
+  "classifier": {
+    "p_up": {
+      "n": 222203,
+      "brier": 0.24923370005941106,
+      "log_loss": 0.6916654789909364,
+      "accuracy_at_0_5": 0.5252179313510619,
+      "note": "Scores assess historical model probabilities; calibration is not assumed."
+    },
+    "baseline_p_up": {
+      "n": 222203,
+      "brier": 0.2499635564232234,
+      "log_loss": 0.693074303960803,
+      "accuracy_at_0_5": 0.5047276589424985,
+      "note": "Scores assess historical model probabilities; calibration is not assumed."
+    }
+  },
+  "classifier_by_confidence": [
+    {
+      "bucket": "All forecasts",
+      "hit_rate": "52.5%",
+      "mean_gross_bps": 0.098,
+      "ci95_halfwidth_bps": 0.04
+    },
+    {
+      "bucket": "Top 50%",
+      "hit_rate": "54.0%",
+      "mean_gross_bps": 0.152,
+      "ci95_halfwidth_bps": 0.062
+    },
+    {
+      "bucket": "Top 10%",
+      "hit_rate": "55.9%",
+      "mean_gross_bps": 0.277,
+      "ci95_halfwidth_bps": 0.19
+    },
+    {
+      "bucket": "Top 1%",
+      "hit_rate": "56.4%",
+      "mean_gross_bps": 0.752,
+      "ci95_halfwidth_bps": 1.005
+    }
+  ],
+  "ensemble_vs_ridge": {
+    "mean_loss_difference": 0.06885645076685966,
+    "hac_pvalue": 0.2825492143535697,
+    "bootstrap_ci_95": [
+      -0.054540724127258494,
+      0.2110712746067312
+    ]
+  },
+  "abs_return_rank_corr": {
+    "model": 0.3648,
+    "trailing_960_bar_mean": 0.2125
+  },
+  "abs_return_deciles_bps": {
+    "pred": [
+      3.08,
+      3.649,
+      4.094,
+      4.507,
+      4.934,
+      5.404,
+      5.948,
+      6.655,
+      7.741,
+      16.03
+    ],
+    "real": [
+      2.825,
+      3.366,
+      3.839,
+      4.359,
+      4.863,
+      5.366,
+      6.021,
+      6.884,
+      8.459,
+      12.791
+    ]
+  },
+  "simulation_1x_costs": {
+    "n_trades": 535,
+    "total_return": 0.007826834769776303,
+    "max_drawdown": 0.02409908569831909,
+    "win_fraction_after_costs": 0.497196261682243
+  },
+  "cost_stress": [
+    {
+      "cost_multiplier": 1.0,
+      "n_trades": 535,
+      "total_return": 0.007826834769776303,
+      "max_drawdown": 0.02409908569831909
+    },
+    {
+      "cost_multiplier": 1.5,
+      "n_trades": 299,
+      "total_return": -0.021038553022300288,
+      "max_drawdown": 0.02249000749299579
+    },
+    {
+      "cost_multiplier": 2.0,
+      "n_trades": 178,
+      "total_return": -0.01685088945697444,
+      "max_drawdown": 0.017483917518610004
+    }
+  ],
+  "returns_15m": {
+    "std_bps": 9.578,
+    "mean_abs_bps": 5.868,
+    "excess_kurtosis": 44.58,
+    "lag1_autocorr": -0.0162,
+    "lag1_autocorr_abs": 0.2737,
+    "lag96_autocorr_abs": 0.139
+  },
+  "mean_abs_return_by_utc_hour_bps": {
+    "0": 4.88,
+    "1": 6.41,
+    "2": 4.28,
+    "3": 3.59,
+    "4": 3.33,
+    "5": 4.48,
+    "6": 5.5,
+    "7": 6.11,
+    "8": 5.99,
+    "9": 5.2,
+    "10": 5.19,
+    "11": 5.83,
+    "12": 9.18,
+    "13": 10.31,
+    "14": 10.07,
+    "15": 8.46,
+    "16": 6.41,
+    "17": 6.02,
+    "18": 5.98,
+    "19": 5.48,
+    "20": 3.95,
+    "21": 3.3,
+    "22": 3.65,
+    "23": 3.95
+  }
+}
