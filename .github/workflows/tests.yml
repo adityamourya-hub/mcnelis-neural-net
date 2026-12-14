@@ -1,24 +1,28 @@
-name: Python tests
-
+name: Python and C++ verification
 on:
   pull_request:
   push:
     branches: [main]
-
 jobs:
-  test:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install dependencies
+      - name: Install Python requirements
         run: python -m pip install -r requirements.txt
-      - name: Run all tests
+      - name: Run all Python tests
         run: python -m unittest discover -s tests -v
-      - name: Verify microstructure CLI
+      - name: Fixture stream capture and empirical cost report
         run: |
-          python -m microstructure quotes examples/microstructure/quotes.csv
-          python -m microstructure book examples/microstructure/events.csv
-          python -m microstructure benchmark --orders 100
+          python -m microstructure.oanda_capture --fixture examples/microstructure/oanda_fixture.jsonl --out outputs/ci_quotes.csv --events outputs/ci_events.jsonl
+          python -m microstructure.quote_costs outputs/ci_quotes.csv --out outputs/ci_costs.json
+      - name: Build and test C++ engine
+        run: |
+          cmake -S hft_cpp -B build/goldbook -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/goldbook --parallel 2
+          ctest --test-dir build/goldbook --output-on-failure
+      - name: Sample local C++ benchmark (not live market latency)
+        run: build/goldbook/goldbook_bench 10000

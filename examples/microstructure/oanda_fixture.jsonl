@@ -1,0 +1,4 @@
+{"type":"PRICE","instrument":"XAU_USD","time":"2026-01-02T12:00:00.123456789Z","tradeable":true,"bids":[{"price":"4310.12","liquidity":200},{"price":"4310.11","liquidity":100}],"asks":[{"price":"4310.55","liquidity":300},{"price":"4310.60","liquidity":500}]}
+{"type":"HEARTBEAT","time":"2026-01-02T12:00:05Z"}
+{"type":"PRICE","instrument":"XAU_USD","time":"2026-01-02T12:00:06.123456789Z","tradeable":true,"bids":[{"price":"4310.23","liquidity":100}],"asks":[{"price":"4310.63","liquidity":100}]}
+{"type":"PRICE","instrument":"XAU_USD","time":"2026-01-02T12:00:07Z","tradeable":false,"bids":[],"asks":[]}

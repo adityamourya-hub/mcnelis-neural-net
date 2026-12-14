@@ -1,0 +1,17 @@
+{
+  "language": "C++17",
+  "workload": "synthetic_fixed_seedless_mix",
+  "iterations": 100000,
+  "warmup_orders_each_side": 12500,
+  "wall_seconds": 0.01683,
+  "throughput_events_per_sec": 5941775.59031,
+  "timer": "steady_clock_each_operation",
+  "tail_includes_timer_overhead": true,
+  "add": {"count": 25000, "p50_ns": 40.00000, "p95_ns": 51.00000, "p99_ns": 80.00000, "mean_ns": 126.47536},
+  "amend": {"count": 25000, "p50_ns": 30.00000, "p95_ns": 30.00000, "p99_ns": 40.00000, "mean_ns": 27.21264},
+  "cancel": {"count": 25000, "p50_ns": 40.00000, "p95_ns": 60.00000, "p99_ns": 171.00000, "mean_ns": 45.59312},
+  "execute_ioc": {"count": 25000, "p50_ns": 40.00000, "p95_ns": 70.00000, "p99_ns": 180.00000, "mean_ns": 44.34260}
+,  "final_resting_orders": 22917,
+  "invariants_ok": true,
+  "disclaimer": "Not live exchange latency or market execution performance"
+}
