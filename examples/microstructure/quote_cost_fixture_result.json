@@ -1,0 +1,73 @@
+{
+  "by_utc_hour": {
+    "12": {
+      "max": 1.3919821826280623,
+      "n": 5,
+      "p50": 1.1369371146160228,
+      "p95": 1.3919821826280623,
+      "p99": 1.3919821826280623
+    }
+  },
+  "input_sha256": "257494e3610d4597e587d48ac949a89487a703db781ae9e102314bf655480e3f",
+  "limitations": [
+    "Account-specific stream is sampled/conflated, not all market quotes.",
+    "No exchange market-by-order depth, queue positioning or realized fill slippage.",
+    "Large gaps might be quiet periods, a stream interruption, or a market close.",
+    "Quote observations are not a validated forecast or trading signal."
+  ],
+  "m15_boundary_quote_pairs": {
+    "count": 2,
+    "long_quote_crossing_drag_bps": {
+      "max": 1.102132917229818,
+      "p50": 1.0208023274293065,
+      "p95": 1.102132917229818,
+      "p99": 1.102132917229818
+    },
+    "max_age_after_boundary_ms": 2000,
+    "note": "Only quote pairs fresh at adjacent UTC M15 boundaries. No fills, commissions, market impact, or positions inferred.",
+    "short_quote_crossing_drag_bps": {
+      "max": 1.102132917229818,
+      "p50": 1.0208023274293065,
+      "p95": 1.102132917229818,
+      "p99": 1.102132917229818
+    }
+  },
+  "model_assumptions": {
+    "assumed_slippage_per_side_bps": 0.5,
+    "baseline_spread_bps": 2.0,
+    "caveat": "Slippage is an assumption, not observed from quote changes.",
+    "observed_quote_fraction_over_baseline_spread": 0.0,
+    "p50_spread_plus_assumed_roundtrip_slippage_bps": 2.136937114616023,
+    "p95_spread_minus_assumed_bps": -0.6080178173719377,
+    "p95_spread_plus_assumed_roundtrip_slippage_bps": 2.3919821826280625
+  },
+  "observation_gap_ms": {
+    "max": 899360.0,
+    "p50": 1000.0,
+    "p95": 899360.0,
+    "p99": 899360.0
+  },
+  "observed_gaps_exceeding_threshold": 2,
+  "observed_spread_bps": {
+    "max": 1.3919821826280623,
+    "p50": 1.1369371146160228,
+    "p95": 1.3919821826280623,
+    "p99": 1.3919821826280623
+  },
+  "period": {
+    "first_received_utc": "2026-01-02T12:00:00.350000+00:00",
+    "last_received_utc": "2026-01-02T12:30:00.280000+00:00"
+  },
+  "provider_vs_recorder_clock_offset_ms": {
+    "count": 0,
+    "max": null,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "warning": "Different clock domains, not a network RTT or dependable one-way latency."
+  },
+  "quotes": 5,
+  "source_type": "SYNTHETIC_COST_FIXTURE",
+  "stale_gap_threshold_ms": 3000,
+  "top_of_book_size_available_count": 5
+}

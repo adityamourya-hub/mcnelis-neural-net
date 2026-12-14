@@ -38,3 +38,9 @@ The 73 synthetic positions therefore do not constitute a backtest of a validated
 - Forecast-probability calibration, future returns, or robustness to unmodeled financing, latency, liquidity, and operational conditions.
 
 The HTML report was generated successfully. Browser visual and interaction checks could not run because the environment's Chromium launcher had no installed browser binary. Those checks remain unverified; the automated accounting and report-data checks above are separate.
+
+## Version 1.0.0 release checks
+
+The release adds independent checks for the installed wheel, the C++17 simulator, and the Docker image. The wheel smoke test runs from an empty directory and exercises the synthetic research report, fixture-based quote recording, spread reporting, and simulated fills. It also verifies that the quote recorder rejects attempts to append to its own fixture input.
+
+On Linux x86_64, 85 Python unit tests and the C++ CTest suite passed. The Docker demo completed with networking disabled at runtime and produced a synthetic research report on the host. The packaging workflow checks Python 3.11 through 3.14 and validates the wheel and source distribution metadata.

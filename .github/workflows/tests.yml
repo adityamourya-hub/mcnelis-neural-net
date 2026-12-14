@@ -1,0 +1,78 @@
+name: Release verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install locked dependencies
+        run: |
+          python -m pip install uv==0.13.9
+          uv sync --locked --python "$(command -v python)"
+      - name: Verify source and run unit tests
+        run: |
+          sha256sum --check MANIFEST.sha256
+          uv run --locked python -m unittest discover -s tests -v
+
+  distribution:
+    name: Packaged CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel and source distribution
+        run: |
+          python -m pip install uv==0.13.9 twine
+          uv build
+          python -m twine check --strict dist/*
+      - name: Install and exercise the wheel
+        run: |
+          uv venv "$RUNNER_TEMP/xau-wheel"
+          uv export --locked --no-emit-project -o "$RUNNER_TEMP/dependencies.txt"
+          uv pip install --python "$RUNNER_TEMP/xau-wheel/bin/python" -r "$RUNNER_TEMP/dependencies.txt"
+          uv pip install --python "$RUNNER_TEMP/xau-wheel/bin/python" --no-deps dist/*.whl
+          PATH="$RUNNER_TEMP/xau-wheel/bin:$PATH" python scripts/smoke_test.py
+
+  native:
+    name: C++17 engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: |
+          cmake -S hft_cpp -B build/goldbook -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/goldbook --parallel 2
+          ctest --test-dir build/goldbook --output-on-failure
+          build/goldbook/goldbook_bench 10000
+
+  container:
+    name: Docker demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run the offline demo
+        run: |
+          docker build -t mcnelis-neural-net:ci .
+          mkdir -p outputs
+          docker run --rm --user "$(id -u):$(id -g)" --network none \
+            --mount "type=bind,source=$PWD/outputs,target=/work/outputs" mcnelis-neural-net:ci
+          test -s outputs/demo/report.html
+          grep -q SYNTHETIC_DEMO outputs/demo/latest_research.json
