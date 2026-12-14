@@ -9,15 +9,6 @@
    ```
 
 3. Open a pull request and wait for the Python, wheel, C++17, and container checks. Merge the verified pull request into `main`.
-4. From a clean checkout of the merged commit, run the commands below. Match the tag to the version printed by `uv run --locked xaubot --version`.
-
-   ```bash
-   uv build
-   uvx twine check --strict dist/*.whl dist/*.tar.gz
-   (cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS.txt)
-   gh release create v1.0.0 dist/*.whl dist/*.tar.gz dist/SHA256SUMS.txt \
-     --target "$(git rev-parse HEAD)" --title "McNelis Neural Net v1.0.0" \
-     --notes-file CHANGELOG.md --draft
-   ```
-
-5. Open the draft in GitHub, confirm the tag, release notes, file names, and checksums, and publish. Download the three assets to a single directory and run `sha256sum --check SHA256SUMS.txt` there to verify the uploaded files.
+4. Confirm the release version with `uv run --locked xaubot --version`. If you need custom notes, prepare a draft in GitHub Releases with the corresponding tag. The workflow preserves the notes on an existing draft and otherwise uses the changelog.
+5. Open **Actions → Publish GitHub release**, select the default branch, and enter the matching tag, such as `v1.0.0`. The workflow builds and smoke-tests the wheel, creates the source distribution and checksums, and publishes the verified assets.
+6. Download the three assets into a single directory and run `sha256sum --check SHA256SUMS.txt` to verify the uploaded files.
