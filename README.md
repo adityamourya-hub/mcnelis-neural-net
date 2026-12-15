@@ -1,5 +1,10 @@
 # McNelis Neural Net
 
+<!-- portfolio-context -->
+**Research track — Applied research.** Empirical forecasting and low-latency execution research in stochastic systems. [Research index](https://github.com/adityamourya-hub).
+<!-- /portfolio-context -->
+
+
 [![Release verification](https://github.com/adityamourya-hub/mcnelis-neural-net/actions/workflows/tests.yml/badge.svg)](https://github.com/adityamourya-hub/mcnelis-neural-net/actions/workflows/tests.yml)
 ![Python 3.11–3.14](https://img.shields.io/badge/python-3.11%E2%80%933.14-blue)
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-blue)
