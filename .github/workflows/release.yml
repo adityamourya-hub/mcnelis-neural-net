@@ -45,7 +45,7 @@ jobs:
           uv pip install --python "$RUNNER_TEMP/xau-wheel/bin/python" -r "$RUNNER_TEMP/dependencies.txt"
           uv pip install --python "$RUNNER_TEMP/xau-wheel/bin/python" --no-deps dist/*.whl
           PATH="$RUNNER_TEMP/xau-wheel/bin:$PATH" python scripts/smoke_test.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-distributions
           path: dist/
